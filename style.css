@@ -1,0 +1,388 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600&family=Inter:wght@400;500&display=swap");
+
+:root {
+  --bg: #050812;
+  --bg-alt: #0c1220;
+  --card: #111827;
+  --card-soft: #1f2937;
+  --border-subtle: rgba(156, 163, 175, 0.4);
+  --accent: #e11d48;
+  --accent-soft: rgba(248, 113, 113, 0.12);
+  --accent-strong: #f472b6;
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.95);
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --transition-fast: 160ms ease-out;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Nastaliq Urdu", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  /* بالکل ایک ہی رنگ، scroll پر کہیں change محسوس نہیں ہوگا */
+  background: #020617;
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 16px 8px;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 960px;
+  /* اندر والا کارڈ بھی single رنگ پر کر دیا */
+  background: #02081f;
+  border-radius: 26px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(22px);
+  position: relative;
+  margin: 0 auto 18px auto;
+}
+
+.app-header {
+  padding: 18px 22px 6px;
+  border-bottom: 1px solid rgba(55, 65, 81, 0.9);
+  background: #02081f;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 0, #f87171 0, #be123c 40%, #0f172a 100%);
+  box-shadow: 0 12px 30px rgba(248, 113, 113, 0.5);
+  font-size: 26px;
+  transform: translateY(1px);
+}
+
+.brand-text h1 {
+  font-size: 1.55rem;
+  margin: 0 0 3px;
+  letter-spacing: 0.03em;
+}
+
+.brand-text p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.app-main {
+  padding: 16px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.4));
+  border-radius: 18px;
+  padding: 10px 12px 12px;
+  border: 1px solid rgba(75, 85, 99, 0.9);
+}
+
+.search-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.search-group label {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.search-group input {
+  direction: rtl;
+  font-family: inherit;
+  padding: 9px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(75, 85, 99, 0.9);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text-main);
+  outline: none;
+  font-size: 0.95rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+    background var(--transition-fast), transform 120ms ease;
+}
+
+.search-group input::placeholder {
+  color: rgba(156, 163, 175, 0.8);
+}
+
+.search-group input:focus {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.3);
+  background: #020617;
+  transform: translateY(-1px);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.tags-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.tag-btn {
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text-main);
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    transform 120ms ease, color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.tag-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 18px rgba(248, 113, 113, 0.35);
+  transform: translateY(-1px);
+}
+
+.tag-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.poet-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(75, 85, 99, 0.9);
+}
+
+.poet-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.poet-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.poet-btn {
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text-main);
+  padding: 4px 11px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    transform 120ms ease, color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.poet-btn:hover {
+  background: rgba(248, 250, 252, 0.08);
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 16px rgba(248, 113, 113, 0.32);
+  transform: translateY(-1px);
+}
+
+.poet-btn.active {
+  background: rgba(248, 113, 113, 0.22);
+  border-color: rgba(248, 113, 113, 0.9);
+}
+
+.poetry-list {
+  margin-top: 12px;
+  padding: 4px 0 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.poetry-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.poetry-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.poetry-list::-webkit-scrollbar-thumb {
+  background: rgba(55, 65, 81, 0.9);
+  border-radius: 999px;
+}
+
+.poetry-card {
+  direction: rtl;
+  background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.46), #020617);
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  padding: 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+}
+
+.poetry-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(236, 72, 153, 0.25), transparent 65%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  pointer-events: none;
+}
+
+.poetry-card:hover::before {
+  opacity: 1;
+}
+
+.poetry-text {
+  font-size: 1.1rem;
+  line-height: 2.4;
+  white-space: pre-line;
+}
+
+.poetry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.poet-name {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(75, 85, 99, 0.9);
+}
+
+.poetry-tags {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.poetry-tags::before {
+  content: "جذبات:";
+  margin-left: 4px;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.poetry-tags span {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.17);
+  border: 1px solid rgba(148, 163, 184, 0.55);
+}
+
+.copy-btn {
+  align-self: flex-start;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(248, 113, 113, 0.7);
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.18), rgba(190, 24, 93, 0.8));
+  color: #fef2f2;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background var(--transition-fast), transform 120ms ease,
+    box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.copy-btn::before {
+  content: "📋";
+  font-size: 0.9rem;
+}
+
+.copy-btn:hover {
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.25), rgba(236, 72, 153, 0.95));
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(248, 113, 113, 0.5);
+}
+
+.copy-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.copy-btn.copied {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(21, 128, 61, 0.9));
+  border-color: rgba(34, 197, 94, 0.8);
+}
+
+.app-footer {
+  padding: 10px 16px 14px;
+  border-top: 1px solid rgba(31, 41, 55, 0.9);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  background: #02081f;
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 10px;
+  }
+
+  .app-shell {
+    border-radius: 18px;
+  }
+
+  .app-main {
+    padding: 10px 12px 12px;
+    max-height: none;
+  }
+
+  .poetry-text {
+    font-size: 1rem;
+    line-height: 2.2;
+  }
+}
+
+

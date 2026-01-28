@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>اداس اردو شاعری | Urdu Sad Poetry</title>
+    <meta
+      name="description"
+      content="خوبصورت اداس اردو شاعری، دل کو چھونے والے اشعار، آسانی سے کاپی پیسٹ کریں۔"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark">۞</span>
+          <div class="brand-text">
+            <h1>اداس اردو شاعری</h1>
+            <p>دل کو چھو لینے والے اشعار، کاپی پیسٹ کے لیے تیار</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="controls">
+          <div class="search-group">
+            <label for="searchInput">شعر تلاش کریں (لفظ یا جذبات سے)</label>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="مثال: تنہائی، جدائی، یاد، آنسو"
+            />
+          </div>
+
+          <div class="tags">
+            <span class="tags-label">مشہوری جذبات:</span>
+            <button class="tag-btn" data-tag="تنہائی">تنہائی</button>
+            <button class="tag-btn" data-tag="یاد">یاد</button>
+            <button class="tag-btn" data-tag="محبت">محبت</button>
+            <button class="tag-btn" data-tag="جدائی">جدائی</button>
+            <button class="tag-btn" data-tag="درد">درد</button>
+          </div>
+
+          <div class="poet-filters">
+            <span class="poet-label">مشہور شعرا:</span>
+            <div id="poetButtons" class="poet-buttons">
+              <!-- شاعر کے بٹن جاوا اسکرپٹ سے آئیں گے -->
+            </div>
+          </div>
+        </section>
+
+        <section class="poetry-list" id="poetryList">
+          <!-- اشعار یہاں جاوا اسکرپٹ سے آئیں گے -->
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>آپ آرام سے یہ اشعار سوشل میڈیا، سٹیٹس یا کہیں بھی کاپی پیسٹ کر سکتے ہیں۔</p>
+      </footer>
+    </div>
+
+    <template id="poetry-card-template">
+      <article class="poetry-card">
+        <div class="poetry-text"></div>
+        <div class="poetry-meta">
+          <span class="poet-name"></span>
+          <span class="poetry-tags"></span>
+        </div>
+        <button class="copy-btn" type="button">کاپی کریں</button>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
