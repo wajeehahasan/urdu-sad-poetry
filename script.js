@@ -537,6 +537,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.getElementById("searchInput");
   const tagButtons = document.querySelectorAll(".tag-btn");
   const poetButtonsContainer = document.getElementById("poetButtons");
+  const loveBtn = document.getElementById("loveTestBtn");
+  const yourNameInput = document.getElementById("yourName");
+  const partnerNameInput = document.getElementById("partnerName");
+  const lovePercentEl = document.getElementById("lovePercent");
+  const loveMessageEl = document.getElementById("loveMessage");
 
   renderPoetry(POETRY);
 
@@ -572,6 +577,69 @@ document.addEventListener("DOMContentLoaded", () => {
         renderPoetry(filterPoetry(poet));
       });
       poetButtonsContainer.appendChild(btn);
+    });
+  }
+
+  // Love tester logic
+  function calculateLovePercent(a, b) {
+    const combined = (a + b).toLowerCase().replace(/\s+/g, "");
+    if (!combined) return 0;
+    let hash = 0;
+    for (let i = 0; i < combined.length; i++) {
+      hash = (hash + combined.charCodeAt(i) * (i + 3)) % 101;
+    }
+    if (hash < 10) hash += 15;
+    return Math.min(hash, 100);
+  }
+
+  function animateLovePercent(target) {
+    let current = 0;
+    const start = performance.now();
+    const duration = 900;
+
+    function frame(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      current = Math.round(progress * target);
+      if (lovePercentEl) lovePercentEl.textContent = `${current}%`;
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function setLoveMessage(percent) {
+    if (!loveMessageEl) return;
+    loveMessageEl.classList.remove("weak", "good", "strong");
+    if (percent < 40) {
+      loveMessageEl.textContent =
+        "محبت تھوڑی سی کم لگ رہی ہے، اصل رشتہ احترام اور سمجھ بوجھ سے چلتا ہے۔";
+      loveMessageEl.classList.add("weak");
+    } else if (percent < 75) {
+      loveMessageEl.textContent =
+        "کافی اچھی understanding ہے، اگر دونوں سچے رہیں تو یہ رشتہ خوب چل سکتا ہے۔";
+      loveMessageEl.classList.add("good");
+    } else {
+      loveMessageEl.textContent =
+        "واہ! بہت strong love percentage، مگر یاد رکھیں اصل فیصلے دل اور اللہ کے ہاتھ میں ہیں۔";
+      loveMessageEl.classList.add("strong");
+    }
+  }
+
+  if (loveBtn && yourNameInput && partnerNameInput && lovePercentEl && loveMessageEl) {
+    loveBtn.addEventListener("click", () => {
+      const a = yourNameInput.value.trim();
+      const b = partnerNameInput.value.trim();
+      if (!a || !b) {
+        loveMessageEl.textContent = "پہلے دونوں نام اچھے سے لکھیں، پھر بٹن پر کلک کریں۔";
+        loveMessageEl.classList.remove("weak", "good", "strong");
+        lovePercentEl.textContent = "0%";
+        return;
+      }
+      const percent = calculateLovePercent(a, b);
+      animateLovePercent(percent);
+      setLoveMessage(percent);
     });
   }
 });

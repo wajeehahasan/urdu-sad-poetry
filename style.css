@@ -99,6 +99,26 @@ body {
   gap: 16px;
 }
 
+.intro-text {
+  background: #02081f;
+  border-radius: 14px;
+  border: 1px solid rgba(75, 85, 99, 0.9);
+  padding: 10px 12px;
+  margin-bottom: 4px;
+}
+
+.intro-text h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.intro-text p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
 .controls {
   display: flex;
   flex-direction: column;
@@ -233,6 +253,149 @@ body {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.love-tester {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(75, 85, 99, 0.9);
+  background: #02081f;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.love-header h2 {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+}
+
+.love-header p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
+.love-content {
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.6fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.love-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.love-form label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.love-form input {
+  direction: rtl;
+  font-family: inherit;
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(75, 85, 99, 0.9);
+  background: #020617;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+    background var(--transition-fast), transform 120ms ease;
+}
+
+.love-form input::placeholder {
+  color: rgba(148, 163, 184, 0.8);
+}
+
+.love-form input:focus {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.3);
+  background: #020617;
+  transform: translateY(-1px);
+}
+
+#loveTestBtn {
+  margin-top: 6px;
+  align-self: flex-start;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(248, 113, 113, 0.9);
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.35), rgba(236, 72, 153, 0.95));
+  color: #fef2f2;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background var(--transition-fast), transform 120ms ease,
+    box-shadow var(--transition-fast);
+}
+
+#loveTestBtn::before {
+  content: "♥";
+  font-size: 0.9rem;
+}
+
+#loveTestBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(248, 113, 113, 0.45);
+}
+
+#loveTestBtn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.love-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.love-circle {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 0, #f97373 0, #be185d 38%, #020617 100%);
+  border: 2px solid rgba(248, 113, 113, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 35px rgba(248, 113, 113, 0.6);
+}
+
+.love-circle span {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.love-message {
+  margin: 0;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.love-message.weak {
+  color: #fbbf24;
+}
+
+.love-message.good {
+  color: #4ade80;
+}
+
+.love-message.strong {
+  color: #f97373;
 }
 
 .poetry-list::-webkit-scrollbar {
@@ -382,6 +545,10 @@ body {
   .poetry-text {
     font-size: 1rem;
     line-height: 2.2;
+  }
+
+  .love-content {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
