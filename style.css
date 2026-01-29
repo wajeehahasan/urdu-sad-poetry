@@ -32,8 +32,8 @@ body {
 body {
   font-family: "Noto Nastaliq Urdu", system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  /* بالکل ایک ہی رنگ، scroll پر کہیں change محسوس نہیں ہوگا */
-  background: #020617;
+  /* ہلکا سا نیلا dark gradient تا کہ صفحہ مکمل کالا بلاک نہ لگے */
+  background: radial-gradient(circle at top, #1f2937 0, #050816 45%, #020617 100%);
   color: var(--text-main);
   min-height: 100vh;
   padding: 16px 8px;
@@ -42,8 +42,8 @@ body {
 .app-shell {
   width: 100%;
   max-width: 960px;
-  /* اندر والا کارڈ بھی single رنگ پر کر دیا */
-  background: #02081f;
+  /* soft نیلا card gradient */
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(17, 24, 39, 0.98));
   border-radius: 26px;
   border: 1px solid rgba(148, 163, 184, 0.35);
   box-shadow: var(--shadow-soft);
@@ -58,7 +58,7 @@ body {
 .app-header {
   padding: 18px 22px 6px;
   border-bottom: 1px solid rgba(55, 65, 81, 0.9);
-  background: #02081f;
+  background: transparent;
 }
 
 .brand {
@@ -100,7 +100,7 @@ body {
 }
 
 .intro-text {
-  background: #02081f;
+  background: rgba(15, 23, 42, 0.96);
   border-radius: 14px;
   border: 1px solid rgba(75, 85, 99, 0.9);
   padding: 10px 12px;
@@ -260,7 +260,7 @@ body {
   padding: 12px;
   border-radius: 16px;
   border: 1px solid rgba(75, 85, 99, 0.9);
-  background: #02081f;
+  background: radial-gradient(circle at top, rgba(24, 35, 72, 0.98), #020617);
   display: flex;
   flex-direction: column;
   gap: 10px;
